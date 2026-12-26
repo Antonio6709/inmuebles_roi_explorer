@@ -1,27 +1,40 @@
-name: Actualizar ROI Explorer Malaga
+name: Actualizar Radar Malaga
 
 on:
   schedule:
-    - cron: '0 7 * * *'
+    - cron: '30 7 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  scrape-and-commit:
+  radar-diario:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install -r requirements.txt
-      - env:
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar Radar Málaga
+        env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scraper.py
-      - run: |
-          git config --global user.name "ROI Explorer Bot"
-          git config --global user.email "bot@roi-explorer.local"
-          git add data.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Datos Malaga $(date +'%Y-%m-%d')" && git push)
+
+      - name: Guardar data.json e historial.json
+        run: |
+          git config --global user.name "Radar Malaga Bot"
+          git config --global user.email "bot@radar-malaga.local"
+          for f in data.json historial.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          git diff --cached --quiet || (git commit -m "Radar Malaga $(date +'%Y-%m-%d')" && git push)
