@@ -1,0 +1,58 @@
+{
+  "yaencontre_jht::real-estate::41877-113377072": {
+    "precio": 215000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-26",
+    "fecha_ultima": "2026-12-26",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "yaencontre_jht::real-estate::80979-113376852": {
+    "precio": 249000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-26",
+    "fecha_ultima": "2026-12-26",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "yaencontre_jht::real-estate::43146-113372577": {
+    "precio": 260000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-26",
+    "fecha_ultima": "2026-12-26",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "yaencontre_jht::real-estate::74022-113371554": {
+    "precio": 259000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-26",
+    "fecha_ultima": "2026-12-26",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "yaencontre_jht::real-estate::43853-113369787": {
+    "precio": 199000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-26",
+    "fecha_ultima": "2026-12-26",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "yaencontre_jht::real-estate::48983-113364785": {
+    "precio": 227000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-26",
+    "fecha_ultima": "2026-12-26",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "yaencontre_jht::real-estate::95045-113364286": {
+    "precio": 195000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-26",
+    "fecha_ultima": "2026-12-26",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  }
+}
