@@ -1,0 +1,27 @@
+name: Actualizar ROI Explorer Malaga
+
+on:
+  schedule:
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scrape-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: python scraper.py
+      - run: |
+          git config --global user.name "ROI Explorer Bot"
+          git config --global user.email "bot@roi-explorer.local"
+          git add data.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Datos Malaga $(date +'%Y-%m-%d')" && git push)
