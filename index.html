@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Radar Málaga · Oportunidades Reales</title>
+  <title>Radar Málaga · Simple</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -12,7 +12,7 @@
       display: flex; align-items: center; justify-content: center;
       font-weight: 700; font-size: 11px; color: #fff;
       border-radius: 9999px; border: 2px solid #fff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.35);
       transition: transform 0.12s ease;
     }
     .pin:hover { transform: scale(1.15); z-index: 1000 !important; }
@@ -24,13 +24,12 @@
 </head>
 <body class="bg-slate-50 text-slate-800 h-screen flex flex-col overflow-hidden">
 
-  <!-- Barra superior y filtros -->
   <header class="bg-white border-b border-slate-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 z-20 shadow-sm">
     <div class="flex items-center gap-2.5">
-      <div class="bg-slate-900 text-emerald-400 font-extrabold px-2.5 py-1 rounded-lg text-xs tracking-wide">RADAR</div>
+      <div class="bg-slate-900 text-emerald-400 font-extrabold px-2.5 py-1 rounded-lg text-xs">RADAR</div>
       <div>
-        <h1 class="font-bold text-slate-900 text-sm sm:text-base leading-tight">Radar Málaga · Corredor</h1>
-        <p id="meta-info" class="text-[11px] text-slate-500">Cargando mercado...</p>
+        <h1 class="font-bold text-slate-900 text-sm sm:text-base leading-tight">Radar Málaga</h1>
+        <p id="meta-info" class="text-[11px] text-slate-500">Cargando...</p>
       </div>
     </div>
 
@@ -38,7 +37,6 @@
       <select id="f-zona" class="border border-slate-300 rounded-lg px-2 py-1.5 bg-white">
         <option value="Todas">Todas las zonas</option>
       </select>
-
       <select id="f-senal" class="border border-slate-300 rounded-lg px-2 py-1.5 bg-white">
         <option value="Todas">Todas las señales</option>
         <option value="CHOLLO">Chollos (&le; -15%)</option>
@@ -46,12 +44,10 @@
         <option value="NUEVO">Nuevos hoy</option>
         <option value="FAVORITO">Favoritos</option>
       </select>
-
       <div class="flex items-center gap-1 border border-slate-300 rounded-lg px-2 py-1.5 bg-white">
         <span class="text-slate-500 text-xs">Máx €</span>
-        <input id="f-precio" type="number" step="5000" min="0" placeholder="260000" class="w-20 outline-none font-semibold text-right" />
+        <input id="f-precio" type="number" step="10000" min="0" placeholder="Todos" class="w-20 outline-none font-semibold text-right" />
       </div>
-
       <label class="flex items-center gap-1.5 border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50 cursor-pointer select-none">
         <input id="f-ocultar-desc" type="checkbox" class="accent-slate-900" checked />
         <span class="text-xs font-medium text-slate-700">Ocultar descartados (<span id="count-desc">0</span>)</span>
@@ -59,22 +55,19 @@
     </div>
   </header>
 
-  <!-- Pantalla dividida -->
   <main class="flex-1 flex flex-col md:flex-row overflow-hidden">
-    <section class="w-full md:w-[470px] lg:w-[510px] border-r border-slate-200 bg-slate-50 flex flex-col h-1/2 md:h-full">
+    <section class="w-full md:w-[460px] lg:w-[500px] border-r border-slate-200 bg-slate-50 flex flex-col h-1/2 md:h-full">
       <div class="px-4 py-2 bg-slate-100 border-b border-slate-200 text-xs text-slate-600 flex justify-between items-center">
         <span id="contador">0 inmuebles</span>
-        <span>Ordenado por descuento vs mediana de zona</span>
+        <span>Ordenado por % vs mediana de zona</span>
       </div>
       <div id="lista" class="flex-1 overflow-y-auto p-3 space-y-2.5"></div>
     </section>
-
     <section class="flex-1 h-1/2 md:h-full relative">
       <div id="map" class="w-full h-full z-10"></div>
     </section>
   </main>
 
-  <!-- Modal calculadora honesta -->
   <div id="modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl">
       <div class="p-4 sm:p-5 border-b border-slate-200 flex justify-between items-start gap-3">
@@ -83,11 +76,10 @@
           <h2 id="m-titulo" class="font-bold text-base sm:text-lg text-slate-900 leading-snug"></h2>
           <p id="m-sub" class="text-xs text-slate-500 mt-0.5"></p>
         </div>
-        <button onclick="cerrarModal()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none px-1">&times;</button>
+        <button id="m-close-x" class="text-slate-400 hover:text-slate-700 text-2xl leading-none px-1">&times;</button>
       </div>
 
       <div class="p-4 sm:p-5 space-y-4">
-        <!-- Indicadores calculados -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
           <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
             <div class="text-[11px] text-slate-500">Capital necesario</div>
@@ -107,37 +99,36 @@
           </div>
         </div>
 
-        <!-- Entradas editables -->
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Precio compra (€)</label>
-            <input id="i-precio" type="number" step="1000" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5" oninput="recalcular()" />
+            <input id="i-precio" type="number" step="1000" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Reforma / puesta a punto (€)</label>
-            <input id="i-reforma" type="number" step="1000" value="0" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5" oninput="recalcular()" />
+            <label class="block text-xs font-medium text-slate-600 mb-1">Reforma (€)</label>
+            <input id="i-reforma" type="number" step="1000" value="0" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Financiación (%)</label>
-            <input id="i-fin" type="number" min="0" max="100" value="80" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5" oninput="recalcular()" />
+            <input id="i-fin" type="number" min="0" max="100" value="80" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Interés anual (%)</label>
-            <input id="i-int" type="number" step="0.1" min="0" value="3.2" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5" oninput="recalcular()" />
+            <input id="i-int" type="number" step="0.1" min="0" value="3.2" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Plazo (años)</label>
-            <input id="i-plazo" type="number" min="5" max="40" value="30" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5" oninput="recalcular()" />
+            <input id="i-plazo" type="number" min="5" max="40" value="30" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Gastos fijos/mes (€)</label>
-            <input id="i-gastos" type="number" step="10" min="0" value="180" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5" oninput="recalcular()" />
+            <input id="i-gastos" type="number" step="10" min="0" value="180" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5" />
           </div>
           <div class="col-span-2 sm:col-span-3 bg-amber-50/70 border border-amber-200 rounded-xl p-3">
             <label class="block text-xs font-semibold text-amber-900 mb-1">
-              Tu estimación real de alquiler mensual (€) <span class="font-normal text-amber-700">(pre-rellenado solo como referencia orientativa)</span>
+              Alquiler mensual estimado (€) <span class="font-normal text-amber-700">(editable — pon tu cifra real)</span>
             </label>
-            <input id="i-alq" type="number" step="25" min="0" class="w-full bg-white border border-amber-300 rounded-lg px-3 py-1.5 font-bold text-slate-900" oninput="recalcular()" />
+            <input id="i-alq" type="number" step="25" min="0" class="w-full bg-white border border-amber-300 rounded-lg px-3 py-1.5 font-bold text-slate-900" />
           </div>
         </div>
 
@@ -145,11 +136,11 @@
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200">
           <div class="flex gap-2">
-            <button id="m-btn-fav" onclick="toggleFavModal()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-50"></button>
-            <button id="m-btn-desc" onclick="toggleDescModal()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-50"></button>
+            <button id="m-btn-fav" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-50"></button>
+            <button id="m-btn-desc" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-50"></button>
           </div>
           <div class="flex gap-2">
-            <button onclick="cerrarModal()" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-sm hover:bg-slate-50">Cerrar</button>
+            <button id="m-btn-cerrar" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-sm hover:bg-slate-50">Cerrar</button>
             <a id="m-url" href="#" target="_blank" rel="noopener" class="px-4 py-1.5 rounded-lg bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700">
               Abrir anuncio &rarr;
             </a>
@@ -167,34 +158,73 @@
     let activo = null;
     let itpGlobal = 7.0;
     let map, markersLayer;
-    let descartados = new Set(JSON.parse(localStorage.getItem(LS_DESC) || '[]'));
-    let favoritos   = new Set(JSON.parse(localStorage.getItem(LS_FAV)  || '[]'));
 
-    const eur = (n) => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
+    let descartados = new Set();
+    let favoritos = new Set();
+    try { descartados = new Set(JSON.parse(localStorage.getItem(LS_DESC) || '[]')); } catch (_) {}
+    try { favoritos = new Set(JSON.parse(localStorage.getItem(LS_FAV) || '[]')); } catch (_) {}
+
+    const eur = (n) => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(Number(n) || 0);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    const safeUrl = (u) => (typeof u === 'string' && /^https?:\/\//i.test(u)) ? u : '#';
+
+    function mediana(arr) {
+      if (!arr.length) return 0;
+      const s = [...arr].sort((a, b) => a - b);
+      const mid = Math.floor(s.length / 2);
+      return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+    }
+
+    // Normaliza tanto el nuevo data.json como versiones antiguas: cero "undefined"
+    function normalizarInmuebles(rawList) {
+      const base = rawList.filter(p => p && Number(p.precio) > 0 && Number(p.m2) > 0).map(p => {
+        const precio = Math.round(Number(p.precio));
+        const m2 = Math.round(Number(p.m2));
+        const precio_m2 = Number(p.precio_m2) > 0 ? Math.round(Number(p.precio_m2)) : Math.round(precio / m2);
+        const zona = p.zona || (p.ubicacion ? String(p.ubicacion).split(',')[0].trim() : 'Málaga');
+        return {
+          ...p,
+          id: String(p.id || p.url || `${zona}_${precio}_${m2}`),
+          portal: p.portal || 'Portal',
+          titulo: p.titulo || `Vivienda en ${zona}`,
+          ubicacion: p.ubicacion || zona,
+          zona,
+          precio,
+          m2,
+          precio_m2,
+          habitaciones: Number(p.habitaciones) || 0,
+          estado: p.estado || 'Buen estado',
+          lat: Number(p.lat) || null,
+          lng: Number(p.lng) || null,
+          url: safeUrl(p.url),
+          imagen: safeUrl(p.imagen) === '#' ? '' : p.imagen,
+          alquiler_orientativo: Number(p.alquiler_orientativo ?? p.alquiler_estimado) || 900,
+          gastos_mensuales_est: Number(p.gastos_mensuales_est) || Math.round((Number(p.gastos_anuales_est) || 0) / 12) || 180,
+          cambio_precio: Number(p.cambio_precio) || 0,
+          es_nuevo: Boolean(p.es_nuevo),
+          dias_en_radar: Number.isFinite(Number(p.dias_en_radar)) ? Number(p.dias_en_radar) : 0,
+        };
+      });
+
+      const medGlobal = Math.round(mediana(base.map(p => p.precio_m2))) || 2800;
+      const porZona = {};
+      base.forEach(p => { (porZona[p.zona] ||= []).push(p.precio_m2); });
+
+      return base.map(p => {
+        const med = Number(p.mediana_zona_m2) > 0
+          ? Math.round(Number(p.mediana_zona_m2))
+          : (porZona[p.zona].length >= 3 ? Math.round(mediana(porZona[p.zona])) : medGlobal);
+        const diff = Number.isFinite(Number(p.diff_vs_zona_pct))
+          ? Number(p.diff_vs_zona_pct)
+          : Math.round(((p.precio_m2 - med) / med) * 1000) / 10;
+        return { ...p, mediana_zona_m2: med, diff_vs_zona_pct: diff };
+      }).sort((a, b) => a.diff_vs_zona_pct - b.diff_vs_zona_pct);
+    }
 
     function guardarEstado() {
       localStorage.setItem(LS_DESC, JSON.stringify([...descartados]));
       localStorage.setItem(LS_FAV, JSON.stringify([...favoritos]));
       document.getElementById('count-desc').textContent = descartados.size;
-    }
-
-    function toggleDescartar(id, ev) {
-      if (ev) ev.stopPropagation();
-      if (descartados.has(id)) descartados.delete(id);
-      else descartados.add(id);
-      guardarEstado();
-      render();
-      if (activo && activo.id === id) actualizarBotonesModal();
-    }
-
-    function toggleFavorito(id, ev) {
-      if (ev) ev.stopPropagation();
-      if (favoritos.has(id)) favoritos.delete(id);
-      else favoritos.add(id);
-      guardarEstado();
-      render();
-      if (activo && activo.id === id) actualizarBotonesModal();
     }
 
     function initMap() {
@@ -213,26 +243,34 @@
         if (!res.ok) throw new Error('Sin data.json');
         const data = await res.json();
 
-        todos = data.inmuebles || [];
-        itpGlobal = data.itp_aplicado_pct || 7.0;
+        itpGlobal = Number(data.itp_aplicado_pct) || 7.0;
+        todos = normalizarInmuebles(data.inmuebles || []);
 
         const zonas = [...new Set(todos.map(p => p.zona))].sort();
-        const selZona = document.getElementById('f-zona');
-        selZona.innerHTML = '<option value="Todas">Todas las zonas</option>' +
+        document.getElementById('f-zona').innerHTML =
+          '<option value="Todas">Todas las zonas</option>' +
           zonas.map(z => `<option value="${esc(z)}">${esc(z)}</option>`).join('');
 
         const fecha = data.ultima_actualizacion
           ? new Date(data.ultima_actualizacion).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' })
           : 'Sin fecha';
-        document.getElementById('meta-info').textContent =
-          `${todos.length} pisos en corredor · ITP ${itpGlobal}% · Act: ${fecha}`;
 
+        let extra = '';
+        if (data.resumen && typeof data.resumen === 'object') {
+          extra = ' · ' + Object.entries(data.resumen)
+            .map(([k, v]) => `${k}: ${v.validos}/${v.recibidos}`)
+            .join(' · ');
+        } else if (!data.version) {
+          extra = ' · (data.json antiguo: ejecuta Actions para actualizar)';
+        }
+
+        document.getElementById('meta-info').textContent = `${todos.length} pisos · Act: ${fecha}${extra}`;
         render();
       } catch (e) {
-        document.getElementById('meta-info').textContent = 'Pendiente de primera ejecución';
+        document.getElementById('meta-info').textContent = 'Sin datos todavía';
         document.getElementById('lista').innerHTML = `
           <div class="p-6 text-center bg-white rounded-xl border border-slate-200 text-sm text-slate-600">
-            Aún no existe <code>data.json</code>. Ejecuta el workflow en GitHub Actions.
+            Ejecuta el workflow en GitHub Actions para generar <code>data.json</code>.
           </div>`;
       }
     }
@@ -241,10 +279,10 @@
       const zona = document.getElementById('f-zona').value;
       const senal = document.getElementById('f-senal').value;
       const pmax = parseFloat(document.getElementById('f-precio').value) || Infinity;
-      const ocultarDesc = document.getElementById('f-ocultar-desc').checked;
+      const ocultar = document.getElementById('f-ocultar-desc').checked;
 
       return todos.filter(p => {
-        if (ocultarDesc && descartados.has(p.id)) return false;
+        if (ocultar && descartados.has(p.id)) return false;
         if (zona !== 'Todas' && p.zona !== zona) return false;
         if (p.precio > pmax) return false;
         if (senal === 'CHOLLO' && p.diff_vs_zona_pct > -15) return false;
@@ -270,46 +308,34 @@
         const isFav = favoritos.has(p.id);
         const isDesc = descartados.has(p.id);
         const diff = p.diff_vs_zona_pct;
-        const diffCls = diff <= -15
-          ? 'bg-emerald-100 text-emerald-800'
-          : diff >= 15
-            ? 'bg-rose-100 text-rose-800'
-            : 'bg-slate-200 text-slate-700';
-
-        const tagBajada = p.cambio_precio < 0
-          ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">Bajó ${eur(Math.abs(p.cambio_precio))}</span>`
-          : '';
-        const tagNuevo = p.es_nuevo
-          ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-100 text-sky-800">NUEVO</span>`
-          : '';
-        const diasTxt = p.dias_en_radar === 0 ? 'Hoy' : `${p.dias_en_radar} ${p.dias_en_radar === 1 ? 'día' : 'días'} en radar`;
+        const diffCls = diff <= -15 ? 'bg-emerald-100 text-emerald-800' : diff >= 15 ? 'bg-rose-100 text-rose-800' : 'bg-slate-200 text-slate-700';
+        const tagBajada = p.cambio_precio < 0 ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">Bajó ${eur(Math.abs(p.cambio_precio))}</span>` : '';
+        const tagNuevo = p.es_nuevo ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-100 text-sky-800">NUEVO</span>` : '';
+        const habTxt = p.habitaciones > 0 ? `${p.habitaciones} hab · ` : '';
+        const diasTxt = p.dias_en_radar === 0 ? 'Hoy' : `${p.dias_en_radar}d en radar`;
 
         return `
-          <article onclick="abrirModal('${esc(p.id)}')" class="bg-white rounded-xl border ${isDesc ? 'border-slate-200 opacity-60' : 'border-slate-200 hover:border-emerald-500'} p-3 shadow-sm transition cursor-pointer flex gap-3">
+          <article data-action="open" data-id="${esc(p.id)}" class="bg-white rounded-xl border border-slate-200 ${isDesc ? 'opacity-60' : 'hover:border-emerald-500'} p-3 shadow-sm transition cursor-pointer flex gap-3">
             ${p.imagen ? `<img src="${esc(p.imagen)}" alt="" onerror="this.style.display='none'" class="w-24 h-24 object-cover rounded-lg flex-shrink-0 bg-slate-100" />` : ''}
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-1.5">
                 <span class="text-[11px] font-semibold text-slate-500 truncate">${esc(p.zona)} · ${esc(p.portal)}</span>
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded-full flex-shrink-0 ${diffCls}">${diff > 0 ? '+' : ''}${diff}% vs zona</span>
               </div>
-
               <h3 class="font-bold text-slate-900 text-sm truncate mt-0.5">${esc(p.titulo)}</h3>
-
               <div class="flex flex-wrap items-center gap-1.5 mt-1">
                 ${tagBajada}${tagNuevo}
                 <span class="text-[11px] text-slate-500">${diasTxt} · ${esc(p.estado)}</span>
               </div>
-
               <div class="mt-1.5 flex items-baseline justify-between gap-2">
                 <span class="text-base font-extrabold text-slate-900">${eur(p.precio)}</span>
-                <span class="text-[11px] text-slate-600">${p.m2} m² · ${p.habitaciones} hab · <b>${p.precio_m2} €/m²</b> (med. ${p.mediana_zona_m2})</span>
+                <span class="text-[11px] text-slate-600">${p.m2} m² · ${habTxt}<b>${p.precio_m2} €/m²</b> (med. ${p.mediana_zona_m2})</span>
               </div>
-
               <div class="mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-end gap-2">
-                <button onclick="toggleFavorito('${esc(p.id)}', event)" class="text-[11px] font-semibold px-2 py-1 rounded-md border ${isFav ? 'bg-amber-50 border-amber-300 text-amber-800' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}">
+                <button data-action="fav" data-id="${esc(p.id)}" class="text-[11px] font-semibold px-2 py-1 rounded-md border ${isFav ? 'bg-amber-50 border-amber-300 text-amber-800' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}">
                   ${isFav ? '★ Favorito' : '☆ Favorito'}
                 </button>
-                <button onclick="toggleDescartar('${esc(p.id)}', event)" class="text-[11px] font-semibold px-2 py-1 rounded-md border ${isDesc ? 'bg-slate-200 border-slate-300 text-slate-700' : 'border-slate-200 text-slate-600 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200'}">
+                <button data-action="desc" data-id="${esc(p.id)}" class="text-[11px] font-semibold px-2 py-1 rounded-md border ${isDesc ? 'bg-slate-200 border-slate-300 text-slate-700' : 'border-slate-200 text-slate-600 hover:bg-rose-50 hover:text-rose-700'}">
                   ${isDesc ? 'Restaurar' : 'Descartar'}
                 </button>
               </div>
@@ -321,76 +347,52 @@
       const bounds = [];
       list.forEach(p => {
         if (!p.lat || !p.lng) return;
-        const cls = p.cambio_precio <= -5000
-          ? 'pin-bajada'
-          : p.diff_vs_zona_pct <= -15
-            ? 'pin-chollo'
-            : p.diff_vs_zona_pct >= 15
-              ? 'pin-caro'
-              : 'pin-normal';
-
+        const cls = p.cambio_precio <= -5000 ? 'pin-bajada' : p.diff_vs_zona_pct <= -15 ? 'pin-chollo' : p.diff_vs_zona_pct >= 15 ? 'pin-caro' : 'pin-normal';
         const icon = L.divIcon({
           className: '',
-          html: `<div class="pin ${cls}" style="width:46px;height:24px;">${p.diff_vs_zona_pct > 0 ? '+' : ''}${p.diff_vs_zona_pct}%</div>`,
-          iconSize: [46, 24],
-          iconAnchor: [23, 12]
+          html: `<div class="pin ${cls}" style="width:48px;height:24px;">${p.diff_vs_zona_pct > 0 ? '+' : ''}${p.diff_vs_zona_pct}%</div>`,
+          iconSize: [48, 24],
+          iconAnchor: [24, 12]
         });
-
         L.marker([p.lat, p.lng], { icon })
+          .bindTooltip(`${p.zona} · ${eur(p.precio)} (${p.precio_m2} €/m²)`, { direction: 'top' })
           .on('click', () => abrirModal(p.id))
           .addTo(markersLayer);
         bounds.push([p.lat, p.lng]);
       });
 
-      if (bounds.length) {
-        map.fitBounds(bounds, { padding: [35, 35], maxZoom: 14 });
-      }
+      if (bounds.length) map.fitBounds(bounds, { padding: [35, 35], maxZoom: 14 });
     }
 
     function actualizarBotonesModal() {
       if (!activo) return;
-      const isFav = favoritos.has(activo.id);
-      const isDesc = descartados.has(activo.id);
-      document.getElementById('m-btn-fav').textContent = isFav ? '★ Quitar favorito' : '☆ Guardar favorito';
-      document.getElementById('m-btn-desc').textContent = isDesc ? 'Restaurar piso' : 'Descartar piso';
-    }
-
-    function toggleFavModal() { if (activo) toggleFavorito(activo.id); }
-    function toggleDescModal() {
-      if (!activo) return;
-      toggleDescartar(activo.id);
-      if (descartados.has(activo.id) && document.getElementById('f-ocultar-desc').checked) cerrarModal();
+      document.getElementById('m-btn-fav').textContent = favoritos.has(activo.id) ? '★ Quitar favorito' : '☆ Favorito';
+      document.getElementById('m-btn-desc').textContent = descartados.has(activo.id) ? 'Restaurar' : 'Descartar';
     }
 
     function abrirModal(id) {
       activo = todos.find(p => p.id === id);
       if (!activo) return;
-
       const badges = [
         `<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">${esc(activo.zona)} · ${esc(activo.portal)}</span>`,
         `<span class="text-[11px] font-bold px-2 py-0.5 rounded ${activo.diff_vs_zona_pct <= -15 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'}">${activo.diff_vs_zona_pct > 0 ? '+' : ''}${activo.diff_vs_zona_pct}% vs zona</span>`
       ];
-      if (activo.cambio_precio < 0) {
-        badges.push(`<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">Bajó ${eur(Math.abs(activo.cambio_precio))}</span>`);
-      }
-      if (activo.es_nuevo) {
-        badges.push(`<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800">NUEVO</span>`);
-      }
+      if (activo.cambio_precio < 0) badges.push(`<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">Bajó ${eur(Math.abs(activo.cambio_precio))}</span>`);
+      if (activo.es_nuevo) badges.push(`<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800">NUEVO</span>`);
 
       document.getElementById('m-badges').innerHTML = badges.join('');
       document.getElementById('m-titulo').textContent = activo.titulo;
       document.getElementById('m-sub').textContent =
-        `${activo.ubicacion} · ${activo.m2} m² · ${activo.habitaciones} hab · ${activo.precio_m2} €/m² (mediana zona: ${activo.mediana_zona_m2} €/m²) · ${activo.dias_en_radar} días en radar`;
-      document.getElementById('m-url').href = activo.url || '#';
+        `${activo.ubicacion} · ${activo.m2} m² · ${activo.precio_m2} €/m² (mediana zona: ${activo.mediana_zona_m2} €/m²)`;
+      document.getElementById('m-url').href = activo.url;
 
       document.getElementById('i-precio').value = activo.precio;
       document.getElementById('i-reforma').value = activo.estado === 'A reformar' ? 18000 : 0;
-      document.getElementById('i-alq').value = activo.alquiler_orientativo || 900;
-      document.getElementById('i-gastos').value = activo.gastos_mensuales_est || 180;
+      document.getElementById('i-alq').value = activo.alquiler_orientativo;
+      document.getElementById('i-gastos').value = activo.gastos_mensuales_est;
 
       actualizarBotonesModal();
       recalcular();
-
       const modal = document.getElementById('modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -406,8 +408,8 @@
       const precio = parseFloat(document.getElementById('i-precio').value) || 0;
       const reforma = parseFloat(document.getElementById('i-reforma').value) || 0;
       const pctFin = (parseFloat(document.getElementById('i-fin').value) || 0) / 100;
-      const interesAnual = (parseFloat(document.getElementById('i-int').value) || 0) / 100;
-      const plazoAnos = parseFloat(document.getElementById('i-plazo').value) || 30;
+      const interes = (parseFloat(document.getElementById('i-int').value) || 0) / 100;
+      const plazo = parseFloat(document.getElementById('i-plazo').value) || 30;
       const gastosMes = parseFloat(document.getElementById('i-gastos').value) || 0;
       const alquiler = parseFloat(document.getElementById('i-alq').value) || 0;
 
@@ -415,44 +417,71 @@
       const gastosCompra = precio * (itpPct + 0.015);
       const prestamo = precio * pctFin;
       const capitalPropio = (precio - prestamo) + gastosCompra + reforma;
-
-      const r = interesAnual / 12;
-      const n = plazoAnos * 12;
-      let cuota = 0;
-      if (prestamo > 0) {
-        cuota = r > 0 ? prestamo * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) : prestamo / n;
-      }
-
-      const cashflow = alquiler - cuota - gastosMes;
-      const roce = capitalPropio > 0 ? ((cashflow * 12) / capitalPropio) * 100 : 0;
-      const inversionTotal = precio + gastosCompra + reforma;
-      const rentNeta = inversionTotal > 0 ? (((alquiler - gastosMes) * 12) / inversionTotal) * 100 : 0;
+      const r = interes / 12, n = plazo * 12;
+      const cuota = prestamo > 0 ? (r > 0 ? prestamo * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) : prestamo / n) : 0;
+      const cf = alquiler - cuota - gastosMes;
+      const roce = capitalPropio > 0 ? ((cf * 12) / capitalPropio) * 100 : 0;
+      const invTotal = precio + gastosCompra + reforma;
+      const rentNeta = invTotal > 0 ? (((alquiler - gastosMes) * 12) / invTotal) * 100 : 0;
 
       document.getElementById('c-capital').textContent = eur(capitalPropio);
       document.getElementById('c-cuota').textContent = `${eur(cuota)}/m`;
-      document.getElementById('c-cf').textContent = `${cashflow >= 0 ? '+' : ''}${eur(cashflow)}/m`;
+      document.getElementById('c-cf').textContent = `${cf >= 0 ? '+' : ''}${eur(cf)}/m`;
       document.getElementById('c-roce').textContent = `${roce.toFixed(1)}%`;
 
-      const boxCf = document.getElementById('box-cf');
-      const txtCf = document.getElementById('c-cf');
-      if (cashflow >= 0) {
-        boxCf.className = 'bg-emerald-50 p-3 rounded-xl border border-emerald-200';
-        txtCf.className = 'text-base font-bold text-emerald-700';
-      } else {
-        boxCf.className = 'bg-rose-50 p-3 rounded-xl border border-rose-200';
-        txtCf.className = 'text-base font-bold text-rose-700';
-      }
+      document.getElementById('box-cf').className = cf >= 0
+        ? 'bg-emerald-50 p-3 rounded-xl border border-emerald-200'
+        : 'bg-rose-50 p-3 rounded-xl border border-rose-200';
+      document.getElementById('c-cf').className = cf >= 0
+        ? 'text-base font-bold text-emerald-700'
+        : 'text-base font-bold text-rose-700';
 
       document.getElementById('c-desglose').textContent =
-        `Gastos de compra: ${eur(gastosCompra)} (${(itpPct * 100).toFixed(1)}% ITP Andalucía + 1,5% notaría/registro) · Inversión total: ${eur(inversionTotal)} · Rentabilidad neta sin hipoteca: ${rentNeta.toFixed(2)}%.`;
+        `Gastos compra: ${eur(gastosCompra)} (${(itpPct * 100).toFixed(1)}% ITP + 1,5% notaría/registro) · Inversión total: ${eur(invTotal)} · Rent. neta sin hipoteca: ${rentNeta.toFixed(2)}%.`;
     }
+
+    // Eventos sin inline onclick (evita errores de comillas)
+    document.getElementById('lista').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (btn) {
+        e.stopPropagation();
+        const id = btn.dataset.id;
+        if (btn.dataset.action === 'fav') {
+          favoritos.has(id) ? favoritos.delete(id) : favoritos.add(id);
+        } else if (btn.dataset.action === 'desc') {
+          descartados.has(id) ? descartados.delete(id) : descartados.add(id);
+        }
+        guardarEstado();
+        render();
+        return;
+      }
+      const card = e.target.closest('article[data-id]');
+      if (card) abrirModal(card.dataset.id);
+    });
+
+    document.getElementById('m-btn-fav').addEventListener('click', () => {
+      if (!activo) return;
+      favoritos.has(activo.id) ? favoritos.delete(activo.id) : favoritos.add(activo.id);
+      guardarEstado(); render(); actualizarBotonesModal();
+    });
+    document.getElementById('m-btn-desc').addEventListener('click', () => {
+      if (!activo) return;
+      descartados.has(activo.id) ? descartados.delete(activo.id) : descartados.add(activo.id);
+      guardarEstado(); render(); actualizarBotonesModal();
+      if (descartados.has(activo.id) && document.getElementById('f-ocultar-desc').checked) cerrarModal();
+    });
+
+    document.getElementById('m-close-x').addEventListener('click', cerrarModal);
+    document.getElementById('m-btn-cerrar').addEventListener('click', cerrarModal);
+    document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') cerrarModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarModal(); });
 
     ['f-zona', 'f-senal', 'f-precio', 'f-ocultar-desc'].forEach(id => {
       document.getElementById(id).addEventListener('input', render);
       document.getElementById(id).addEventListener('change', render);
     });
-    document.getElementById('modal').addEventListener('click', (e) => {
-      if (e.target.id === 'modal') cerrarModal();
+    ['i-precio', 'i-reforma', 'i-fin', 'i-int', 'i-plazo', 'i-gastos', 'i-alq'].forEach(id => {
+      document.getElementById(id).addEventListener('input', recalcular);
     });
 
     initMap();
