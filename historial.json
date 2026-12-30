@@ -435,7 +435,7 @@
     "precio": 239000,
     "precio_anterior": null,
     "primera_vez": "2026-12-28",
-    "fecha_ultima": "2026-12-29",
+    "fecha_ultima": "2026-12-30",
     "fecha_cambio": null,
     "ultima_alerta": null
   },
@@ -443,7 +443,7 @@
     "precio": 350000,
     "precio_anterior": null,
     "primera_vez": "2026-12-28",
-    "fecha_ultima": "2026-12-29",
+    "fecha_ultima": "2026-12-30",
     "fecha_cambio": null,
     "ultima_alerta": null
   },
@@ -451,7 +451,7 @@
     "precio": 220000,
     "precio_anterior": null,
     "primera_vez": "2026-12-28",
-    "fecha_ultima": "2026-12-29",
+    "fecha_ultima": "2026-12-30",
     "fecha_cambio": null,
     "ultima_alerta": "2026-12-28"
   },
@@ -459,7 +459,7 @@
     "precio": 295000,
     "precio_anterior": null,
     "primera_vez": "2026-12-28",
-    "fecha_ultima": "2026-12-29",
+    "fecha_ultima": "2026-12-30",
     "fecha_cambio": null,
     "ultima_alerta": null
   },
@@ -467,7 +467,7 @@
     "precio": 155100,
     "precio_anterior": null,
     "primera_vez": "2026-12-28",
-    "fecha_ultima": "2026-12-29",
+    "fecha_ultima": "2026-12-30",
     "fecha_cambio": null,
     "ultima_alerta": "2026-12-28"
   },
@@ -475,7 +475,7 @@
     "precio": 290000,
     "precio_anterior": null,
     "primera_vez": "2026-12-28",
-    "fecha_ultima": "2026-12-29",
+    "fecha_ultima": "2026-12-30",
     "fecha_cambio": null,
     "ultima_alerta": null
   },
@@ -483,7 +483,7 @@
     "precio": 295000,
     "precio_anterior": null,
     "primera_vez": "2026-12-28",
-    "fecha_ultima": "2026-12-29",
+    "fecha_ultima": "2026-12-30",
     "fecha_cambio": null,
     "ultima_alerta": null
   },
@@ -491,7 +491,7 @@
     "precio": 295000,
     "precio_anterior": null,
     "primera_vez": "2026-12-28",
-    "fecha_ultima": "2026-12-29",
+    "fecha_ultima": "2026-12-30",
     "fecha_cambio": null,
     "ultima_alerta": null
   },
@@ -515,7 +515,7 @@
     "precio": 340000,
     "precio_anterior": null,
     "primera_vez": "2026-12-28",
-    "fecha_ultima": "2026-12-29",
+    "fecha_ultima": "2026-12-30",
     "fecha_cambio": null,
     "ultima_alerta": null
   },
@@ -643,7 +643,7 @@
     "precio": 229900,
     "precio_anterior": null,
     "primera_vez": "2026-12-29",
-    "fecha_ultima": "2026-12-29",
+    "fecha_ultima": "2026-12-30",
     "fecha_cambio": null,
     "ultima_alerta": null
   },
@@ -651,7 +651,7 @@
     "precio": 235000,
     "precio_anterior": null,
     "primera_vez": "2026-12-29",
-    "fecha_ultima": "2026-12-29",
+    "fecha_ultima": "2026-12-30",
     "fecha_cambio": null,
     "ultima_alerta": null
   },
@@ -659,7 +659,7 @@
     "precio": 215000,
     "precio_anterior": null,
     "primera_vez": "2026-12-29",
-    "fecha_ultima": "2026-12-29",
+    "fecha_ultima": "2026-12-30",
     "fecha_cambio": null,
     "ultima_alerta": null
   },
@@ -667,7 +667,7 @@
     "precio": 255000,
     "precio_anterior": null,
     "primera_vez": "2026-12-29",
-    "fecha_ultima": "2026-12-29",
+    "fecha_ultima": "2026-12-30",
     "fecha_cambio": null,
     "ultima_alerta": null
   },
@@ -675,7 +675,7 @@
     "precio": 230000,
     "precio_anterior": null,
     "primera_vez": "2026-12-29",
-    "fecha_ultima": "2026-12-29",
+    "fecha_ultima": "2026-12-30",
     "fecha_cambio": null,
     "ultima_alerta": null
   },
@@ -683,7 +683,199 @@
     "precio": 249900,
     "precio_anterior": null,
     "primera_vez": "2026-12-29",
-    "fecha_ultima": "2026-12-29",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "idealista_113396111": {
+    "precio": 215000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "idealista_113356630": {
+    "precio": 155000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": "2026-12-30"
+  },
+  "idealista_113395776": {
+    "precio": 257397,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "idealista_113395541": {
+    "precio": 240000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "idealista_113395445": {
+    "precio": 214000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "idealista_113394788": {
+    "precio": 339000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": "2026-12-30"
+  },
+  "idealista_113393424": {
+    "precio": 321000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "idealista_113393425": {
+    "precio": 346000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "idealista_113393400": {
+    "precio": 264000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "idealista_113392716": {
+    "precio": 289000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "idealista_113393633": {
+    "precio": 320000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "idealista_113393623": {
+    "precio": 199000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": "2026-12-30"
+  },
+  "idealista_37882733": {
+    "precio": 275000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "idealista_113389388": {
+    "precio": 199000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "yaencontre_jht::real-estate::74176-113391613": {
+    "precio": 240000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "yaencontre_jht::real-estate::74176-113391569": {
+    "precio": 280000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "yaencontre_jht::real-estate::62592-113391067": {
+    "precio": 230000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "yaencontre_jht::real-estate::62592-113391021": {
+    "precio": 241000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "yaencontre_jht::real-estate::93061-113389829": {
+    "precio": 158000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "yaencontre_jht::real-estate::43038-113389444": {
+    "precio": 320000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "yaencontre_jht::real-estate::43266-113389366": {
+    "precio": 134900,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": "2026-12-30"
+  },
+  "yaencontre_jht::real-estate::77267-113387830": {
+    "precio": 161000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": "2026-12-30"
+  },
+  "yaencontre_jht::real-estate::77267-113387782": {
+    "precio": 220000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
+    "fecha_cambio": null,
+    "ultima_alerta": null
+  },
+  "yaencontre_jht::real-estate::77267-113387816": {
+    "precio": 231000,
+    "precio_anterior": null,
+    "primera_vez": "2026-12-30",
+    "fecha_ultima": "2026-12-30",
     "fecha_cambio": null,
     "ultima_alerta": null
   }
